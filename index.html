@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Bénédicte 💘</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 25px;
+      text-align: center;
+      width: 90%;
+      max-width: 380px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 26px;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 12px;
+      width: 80%;
+      max-width: 260px;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background-color: #ddd;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Bénédicte,<br>veux-tu être ma Valentine ? 💘</h1>
+    <p>(Essaie d’attraper le “Non” 😇)</p>
+
+    <button id="yes" onclick="oui()">Oui 💖</button>
+    <button id="no">Non 💔</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    function moveNoButton() {
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // Mobile : fuite au toucher
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    // Desktop : fuite à la souris (au cas où)
+    noBtn.addEventListener("mouseover", moveNoButton);
+
+    function oui() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          font-family:'Comic Sans MS', cursive;
+          background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+          text-align:center;
+          padding:20px;
+        ">
+          <h1>💞 Merci Bénédicte 💞<br><br>
+          J’ai tellement hâte de partager cette Saint-Valentin avec toi 😘</h1>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
