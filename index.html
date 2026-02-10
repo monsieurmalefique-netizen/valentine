@@ -19,7 +19,7 @@
 
     .card {
       background: white;
-      padding: 30px 20px;
+      padding: 30px 20px 80px;
       border-radius: 25px;
       text-align: center;
       width: 90%;
@@ -35,7 +35,7 @@
 
     p {
       font-size: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 25px;
     }
 
     button {
@@ -44,21 +44,26 @@
       border: none;
       border-radius: 30px;
       cursor: pointer;
-      margin: 12px;
       width: 80%;
       max-width: 260px;
+      display: block;
+      margin: 0 auto 18px;
     }
 
     #yes {
       background-color: #ff4d6d;
       color: white;
+      position: relative;
+      z-index: 2;
     }
 
     #no {
       background-color: #ddd;
       position: absolute;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
+      z-index: 1;
     }
   </style>
 </head>
@@ -66,7 +71,7 @@
 
   <div class="card">
     <h1>Bénédicte,<br>veux-tu être ma Valentine ? 💘</h1>
-    <p>(Essaie d’attraper le “Non” 😇)</p>
+    <p>(Le “Non” est très timide 😇)</p>
 
     <button id="yes" onclick="oui()">Oui 💖</button>
     <button id="no">Non 💔</button>
@@ -85,12 +90,10 @@
 
       noBtn.style.left = x + "px";
       noBtn.style.top = y + "px";
+      noBtn.style.bottom = "auto";
     }
 
-    // Mobile : fuite au toucher
     noBtn.addEventListener("touchstart", moveNoButton);
-
-    // Desktop : fuite à la souris (au cas où)
     noBtn.addEventListener("mouseover", moveNoButton);
 
     function oui() {
